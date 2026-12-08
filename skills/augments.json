@@ -1,0 +1,239 @@
+{
+  "version": "0.1",
+  "implementation": "game-integrated",
+  "draftRules": {
+    "draftBeforeOwnMoveNumbers": [3, 7, 11, 15],
+    "maxAugmentsPerPlayer": 4,
+    "optionsPerDraft": 3,
+    "sameRoundSelectionOrder": ["white", "black"],
+    "ownedAugmentsCanBeOfferedAgain": false,
+    "rerollsPerPlayerPerGame": 1,
+    "rarityChancesBySelection": [
+      {
+        "selection": 1,
+        "silver": 100,
+        "gold": 0,
+        "prism": 0
+      },
+      {
+        "selection": 2,
+        "silver": 70,
+        "gold": 30,
+        "prism": 0
+      },
+      {
+        "selection": 3,
+        "silver": 30,
+        "gold": 60,
+        "prism": 10
+      },
+      {
+        "selection": 4,
+        "silver": 0,
+        "gold": 60,
+        "prism": 40
+      }
+    ]
+  },
+  "activationRules": {
+    "passive": "보유 중 조건이 충족되면 자동 발동합니다.",
+    "active": {
+      "timing": "자신의 턴에 착수하기 전",
+      "maxUsesPerTurn": 1,
+      "usableImmediatelyAfterAcquisition": true
+    },
+    "instant": "선택 즉시 한 번 발동하고 종료합니다."
+  },
+  "resolutionRules": [
+    "제거된 돌은 보드에서 사라지며 오목 판정에서 제외됩니다.",
+    "이동·교환·제거로 오목이 완성되면 즉시 판정합니다. 효과 사용자의 오목은 그 사용자의 착수가 끝난 뒤 판정합니다.",
+    "양쪽이 동시에 오목이면 효과를 사용한 플레이어가 패배합니다.",
+    "면역 돌은 제거·이동·교환 대상으로 지정할 수 없습니다.",
+    "방벽과 잠금 칸에는 착수할 수 없으며, 방벽은 오목 판정에 포함되지 않습니다.",
+    "상대가 방금 둔 돌은 대상 지정이 금지됩니다. 시간 되돌리기는 이 규칙의 예외입니다."
+  ],
+  "augments": [
+    {
+      "id": "P01",
+      "name": "수호석",
+      "rarity": "silver",
+      "category": "passive",
+      "description": "자신의 첫 번째 돌은 면역이 됩니다."
+    },
+    {
+      "id": "P02",
+      "name": "이자",
+      "rarity": "silver",
+      "category": "passive",
+      "description": "자신의 5번째 또는 10번째 수를 둘 때마다 리롤 1회를 얻습니다."
+    },
+    {
+      "id": "P03",
+      "name": "단단한 껍질",
+      "rarity": "silver",
+      "category": "passive",
+      "usesPerGame": 1,
+      "description": "상대의 돌 제거 효과가 자신의 돌을 대상으로 할 때 한 번 무효화합니다."
+    },
+    {
+      "id": "P04",
+      "name": "메아리",
+      "rarity": "gold",
+      "category": "passive",
+      "description": "액티브 증강 사용 후 쿨타임은 적용되지 않습니다."
+    },
+    {
+      "id": "P05",
+      "name": "가시 갑옷",
+      "rarity": "gold",
+      "category": "passive",
+      "description": "상대가 자신의 돌을 제거·이동·교환하는 데 성공하면, 그 상대가 직전에 둔 돌을 제거합니다."
+    },
+    {
+      "id": "P06",
+      "name": "거인의 결의",
+      "rarity": "gold",
+      "category": "passive",
+      "description": "자신의 돌 수가 5개, 10개, 15개가 될 때마다 면역이 아닌 자신의 돌 중 가장 오래된 돌 1개에 영구 면역을 부여합니다."
+    },
+    {
+      "id": "P07",
+      "name": "대마법사",
+      "rarity": "prism",
+      "category": "passive",
+      "description": "액티브 증강을 사용해도 다른 액티브 증강의 사용 가능 횟수는 변하지 않습니다."
+    },
+    {
+      "id": "P08",
+      "name": "더블 타임",
+      "rarity": "prism",
+      "category": "passive",
+      "usesPerGame": 1,
+      "description": "자신의 15번째 돌을 두는 순간 같은 턴에 돌을 하나 더 둡니다. 추가 돌은 방금 둔 돌과 같은 직선상 4칸 이내에 놓아야 합니다."
+    },
+    {
+      "id": "A01",
+      "name": "밀치기",
+      "rarity": "silver",
+      "category": "active",
+      "usesPerGame": 1,
+      "description": "방금 둔 돌이 아닌 상대 돌 하나를 인접한 빈칸(8방향)으로 이동시킵니다."
+    },
+    {
+      "id": "A02",
+      "name": "잠금",
+      "rarity": "silver",
+      "category": "active",
+      "usesPerGame": 1,
+      "description": "빈칸 하나를 지정해 상대의 다음 턴 동안 착수할 수 없게 합니다."
+    },
+    {
+      "id": "A03",
+      "name": "도약",
+      "rarity": "silver",
+      "category": "active",
+      "usesPerGame": 1,
+      "description": "자신의 돌 하나를 인접한 빈칸(8방향)으로 이동시킵니다."
+    },
+    {
+      "id": "A04",
+      "name": "제거",
+      "rarity": "gold",
+      "category": "active",
+      "usesPerGame": 1,
+      "description": "방금 둔 돌이 아닌 상대 돌 하나를 제거합니다. 제거된 칸에는 상대가 2턴 동안 착수할 수 없습니다."
+    },
+    {
+      "id": "A05",
+      "name": "맞교환",
+      "rarity": "gold",
+      "category": "active",
+      "usesPerGame": 1,
+      "description": "자신의 돌 하나와 방금 둔 돌이 아닌 상대 돌 하나의 위치를 바꿉니다. 두 돌은 8방향 기준 서로 2칸 이내여야 합니다."
+    },
+    {
+      "id": "A06",
+      "name": "쌍둥이",
+      "rarity": "gold",
+      "category": "active",
+      "usesPerGame": 1,
+      "description": "이번 턴에 돌을 두 개 둡니다. 두 번째 돌은 첫 번째 돌과 같은 직선상 3칸 이내에 놓아야 합니다."
+    },
+    {
+      "id": "A07",
+      "name": "시간 되돌리기",
+      "rarity": "prism",
+      "category": "active",
+      "usesPerGame": 1,
+      "description": "상대가 마지막으로 둔 돌을 제거하고 해당 칸을 상대의 다음 1턴 동안 착수 불가로 만듭니다. 방금 둔 돌 보호 규칙의 예외입니다."
+    },
+    {
+      "id": "A08",
+      "name": "곰 투하",
+      "rarity": "prism",
+      "category": "active",
+      "usesPerGame": 1,
+      "description": "3×3 영역의 중심 칸을 지정해 영역 안의 상대 돌을 최대 2개까지 선택해 제거합니다. 면역 돌은 제거할 수 없습니다."
+    },
+    {
+      "id": "I01",
+      "name": "보급품",
+      "rarity": "silver",
+      "category": "instant",
+      "description": "선택 즉시 보드 중앙 7×7 영역의 빈칸 하나에 자신의 돌을 추가합니다. 턴을 소모하지 않습니다."
+    },
+    {
+      "id": "I02",
+      "name": "리롤 주머니",
+      "rarity": "silver",
+      "category": "instant",
+      "description": "선택 즉시 리롤 2회를 얻습니다."
+    },
+    {
+      "id": "I03",
+      "name": "재충전",
+      "rarity": "silver",
+      "category": "instant",
+      "description": "선택 즉시 재충전 효과를 획득했으나 액티브는 현재 게임당 1회만 사용할 수 있습니다."
+    },
+    {
+      "id": "I04",
+      "name": "지뢰 설치",
+      "rarity": "gold",
+      "category": "instant",
+      "usesPerGame": 1,
+      "description": "빈칸 하나를 비공개 지뢰로 지정합니다. 상대가 해당 칸에 착수하면 그 돌을 제거하고 칸을 영구 착수 불가로 만듭니다. 발동하지 않으면 게임 종료까지 유지됩니다."
+    },
+    {
+      "id": "I05",
+      "name": "방벽",
+      "rarity": "gold",
+      "category": "instant",
+      "availability": {
+        "condition": "자신의 돌 수가 상대보다 적을 때만 선택지에 포함"
+      },
+      "description": "빈칸 하나에 방벽을 세웁니다. 누구도 해당 칸에 착수할 수 없으며 방벽은 오목 판정에 포함되지 않습니다."
+    },
+    {
+      "id": "I06",
+      "name": "보너스 선택",
+      "rarity": "gold",
+      "category": "instant",
+      "description": "선택 즉시 무작위 실버 증강 3개 중 하나를 추가로 선택합니다."
+    },
+    {
+      "id": "I07",
+      "name": "황금 돌",
+      "rarity": "prism",
+      "category": "instant",
+      "description": "자신의 돌 두 개를 지정해 게임이 끝날 때까지 면역을 부여합니다."
+    },
+    {
+      "id": "I08",
+      "name": "도박꾼",
+      "rarity": "prism",
+      "category": "instant",
+      "description": "선택 즉시 동전을 던집니다. 앞면이면 무작위 프리즘 증강 3개 중 하나를, 뒷면이면 무작위 실버 증강 3개 중 하나를 추가로 선택합니다."
+    }
+  ]
+}

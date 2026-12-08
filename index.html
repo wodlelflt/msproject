@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="브라우저에서 친구와 함께 두는 로컬 2인 오목 게임"
+    />
+    <title>오목 한 판</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="game.js" type="module"></script>
+  </head>
+  <body>
+    <main class="game">
+      <section class="main-menu" id="main-menu" aria-labelledby="menu-title">
+        <p class="load-error" id="load-error" role="alert" hidden></p>
+        <header class="menu-topbar">
+          <a class="brand" href="#main-menu" aria-label="오목 한 판 메인 화면">
+            <span class="brand-mark" aria-hidden="true">五</span>
+            <span>오목 한 판</span>
+          </a>
+          <div class="menu-actions">
+            <span class="local-badge"><span aria-hidden="true"></span> LOCAL · 2인 플레이</span>
+            <button class="menu-start-button" type="button" data-start-game>새 게임</button>
+          </div>
+        </header>
+
+        <div class="menu-layout">
+          <section class="welcome-card" aria-labelledby="menu-title">
+            <div class="welcome-copy">
+              <p class="eyebrow">LOCAL TWO-PLAYER · GOMOKU</p>
+              <h1 id="menu-title">한 수 앞을 읽는<br />즐거움, 오목.</h1>
+              <p class="welcome-description">친구와 마주 앉아 한 화면에서 즐기는 전략 대결.<br />먼저 다섯 알을 이어 승리를 가져가세요.</p>
+              <button class="play-button" type="button" data-start-game>
+                <span>2인 오목 시작하기</span>
+                <span aria-hidden="true">→</span>
+              </button>
+              <a class="rules-link" href="#how-to-play">게임 방법 보기 <span aria-hidden="true">↓</span></a>
+            </div>
+
+            <div class="preview-wrap" aria-hidden="true">
+              <div class="preview-board">
+                <span class="preview-stone black p1"></span>
+                <span class="preview-stone white p2"></span>
+                <span class="preview-stone black p3"></span>
+                <span class="preview-stone white p4"></span>
+                <span class="preview-stone black p5"></span>
+                <span class="preview-stone white p6"></span>
+                <span class="preview-stone black p7"></span>
+                <span class="preview-stone white p8"></span>
+              </div>
+              <span class="preview-caption">ONE MOVE AT A TIME</span>
+            </div>
+            <div class="welcome-decoration" aria-hidden="true">五</div>
+          </section>
+
+          <aside class="menu-sidebar">
+            <article class="menu-info-card mode-card">
+              <div class="menu-card-icon" aria-hidden="true">◉</div>
+              <p class="eyebrow">GAME MODE</p>
+              <h2>2인 플레이</h2>
+              <p>두 사람이 한 화면에서<br />흑돌과 백돌을 번갈아 둡니다.</p>
+              <button class="text-button" type="button" data-start-game>바로 시작하기 <span aria-hidden="true">→</span></button>
+            </article>
+
+            <article class="menu-info-card" id="how-to-play">
+              <div class="card-icon-row">
+                <span class="small-card-icon" aria-hidden="true">五</span>
+                <span class="eyebrow">HOW TO PLAY</span>
+              </div>
+              <h2>간단한 규칙</h2>
+              <p>흑돌부터 한 수씩 번갈아 두세요. 가로·세로·대각선으로 다섯 알을 먼저 잇는 쪽이 승리합니다.</p>
+            </article>
+
+            <article class="menu-info-card augment-info-card">
+              <div class="card-icon-row">
+                <span class="small-card-icon" aria-hidden="true">✦</span>
+                <span class="eyebrow">AUGMENT SYSTEM</span>
+              </div>
+              <h2>증강을 모아보세요</h2>
+              <p>현재 선택할 수 있는 모든 증강과 설명을 백과사전에서 확인하세요.</p>
+              <button class="text-button" type="button" data-open-encyclopedia>
+                증강 백과사전 보기 <span aria-hidden="true">→</span>
+              </button>
+            </article>
+          </aside>
+        </div>
+        <footer class="menu-footer">차분하게, 한 수씩. <span>오목 한 판</span></footer>
+      </section>
+
+      <section class="game-screen" id="game-screen" aria-label="오목 게임" hidden>
+        <header class="game-header">
+          <p class="eyebrow">LOCAL TWO-PLAYER</p>
+          <h1>오목 한 판<span aria-hidden="true">.</span></h1>
+          <p class="intro">흑돌 선공, 백돌 후공. 증강을 활용해 다섯 알을 먼저 이으세요.</p>
+        </header>
+
+        <div class="game-layout">
+          <aside class="player-panel player-white" aria-labelledby="white-player-title">
+            <div class="player-heading">
+              <span class="stone-preview white" aria-hidden="true"></span>
+              <div>
+                <span class="info-label">PLAYER 2</span>
+                <h2 id="white-player-title">백돌</h2>
+              </div>
+            </div>
+            <h3 class="inventory-title">보유 증강 <span id="white-augment-count">0</span></h3>
+            <ul class="inventory-list" id="white-augment-list" aria-live="polite">
+              <li class="inventory-empty">아직 선택한 카드가 없습니다.</li>
+            </ul>
+          </aside>
+
+          <section class="game-panel" aria-label="오목 게임판">
+            <div class="game-info">
+              <div class="turn-indicator" aria-live="polite">
+                <span class="stone-preview black" id="turn-stone" aria-hidden="true"></span>
+                <div>
+                  <span class="info-label">현재 상태</span>
+                  <p class="turn-message" id="turn-message">흑돌 증강 선택</p>
+                </div>
+              </div>
+              <div class="game-controls">
+                <button class="lobby-button" id="lobby-button" type="button">로비</button>
+                <div class="turn-counter" aria-live="polite">
+                  <span class="info-label">완료한 턴</span>
+                  <strong id="turn-count">0</strong>
+                </div>
+                <button class="reset-button" id="reset-button" type="button">새 게임</button>
+              </div>
+            </div>
+            <div class="action-panel" id="action-panel" hidden>
+              <p class="action-message" id="action-message" aria-live="polite"></p>
+              <div class="action-buttons">
+                <button class="action-button secondary" id="target-cancel" type="button" hidden>액티브 취소</button>
+                <button class="action-button primary" id="target-confirm" type="button" hidden>선택 완료</button>
+              </div>
+            </div>
+
+            <div class="board-frame">
+              <div class="board" id="board" role="group" aria-label="15 곱하기 15 오목판"></div>
+            </div>
+
+            <p class="game-hint">같은 색 돌 다섯 개를 가로, 세로 또는 대각선으로 놓으면 승리합니다.</p>
+            <p class="augment-hint">1·10·20·30번째 턴 시작 전에 증강을 선택합니다. 같은 라운드에는 백돌이 먼저 고릅니다.</p>
+          </section>
+
+          <aside class="player-panel player-black" aria-labelledby="black-player-title">
+            <div class="player-heading">
+              <span class="stone-preview black" aria-hidden="true"></span>
+              <div>
+                <span class="info-label">PLAYER 1</span>
+                <h2 id="black-player-title">흑돌</h2>
+              </div>
+            </div>
+            <h3 class="inventory-title">보유 증강 <span id="black-augment-count">0</span></h3>
+            <ul class="inventory-list" id="black-augment-list" aria-live="polite">
+              <li class="inventory-empty">아직 선택한 카드가 없습니다.</li>
+            </ul>
+          </aside>
+        </div>
+        <footer>두 명이 한 화면에서 함께 플레이합니다.</footer>
+      </section>
+    </main>
+
+    <dialog class="augment-dialog" id="augment-dialog" aria-labelledby="augment-title">
+      <div class="augment-panel">
+        <p class="eyebrow">AUGMENT SELECTION</p>
+        <h2 id="augment-title">증강 카드를 골라주세요</h2>
+        <p class="augment-message" id="augment-message"></p>
+        <div class="draft-controls">
+          <p id="reroll-count" aria-live="polite"></p>
+          <button class="reroll-button" id="reroll-button" type="button">리롤</button>
+        </div>
+        <div class="augment-options" id="augment-options" aria-label="선택 가능한 카드"></div>
+        <p class="augment-note">보유 증강은 다시 나오지 않습니다. 선택한 즉발 증강은 즉시 발동합니다.</p>
+      </div>
+    </dialog>
+
+    <dialog class="encyclopedia-dialog" id="encyclopedia-dialog" aria-labelledby="encyclopedia-title">
+      <div class="encyclopedia-panel">
+        <div class="encyclopedia-header">
+          <div>
+            <p class="eyebrow">AUGMENT ENCYCLOPEDIA</p>
+            <h2 id="encyclopedia-title">증강 백과사전</h2>
+            <p class="encyclopedia-intro">현재 게임에서 선택할 수 있는 24종의 증강입니다.</p>
+          </div>
+          <button class="encyclopedia-close" id="encyclopedia-close" type="button" aria-label="백과사전 닫기">×</button>
+        </div>
+        <div class="encyclopedia-filters" aria-label="증강 필터">
+          <div class="filter-row" aria-label="등급 필터">
+            <span class="filter-label">등급</span>
+            <button class="filter-button active" type="button" data-rarity-filter="all" aria-pressed="true">전체</button>
+            <button class="filter-button" type="button" data-rarity-filter="silver" aria-pressed="false">실버</button>
+            <button class="filter-button" type="button" data-rarity-filter="gold" aria-pressed="false">골드</button>
+            <button class="filter-button" type="button" data-rarity-filter="prism" aria-pressed="false">프리즘</button>
+          </div>
+          <div class="filter-row" aria-label="종류 필터">
+            <span class="filter-label">종류</span>
+            <button class="filter-button active" type="button" data-category-filter="all" aria-pressed="true">전체</button>
+            <button class="filter-button" type="button" data-category-filter="passive" aria-pressed="false">패시브</button>
+            <button class="filter-button" type="button" data-category-filter="active" aria-pressed="false">액티브</button>
+            <button class="filter-button" type="button" data-category-filter="instant" aria-pressed="false">즉발</button>
+          </div>
+        </div>
+        <div class="encyclopedia-list" id="encyclopedia-list"></div>
+        <p class="encyclopedia-note">액티브는 자신의 착수 전에 게임당 1회 사용할 수 있습니다. 사용 후에는 사용 완료로 표시됩니다.</p>
+      </div>
+    </dialog>
+
+    <dialog class="victory-dialog" id="victory-dialog" aria-labelledby="victory-title">
+      <div class="victory-panel">
+        <div class="victory-mark" id="victory-mark" aria-hidden="true">●</div>
+        <p class="eyebrow">GAME OVER</p>
+        <h2 id="victory-title"></h2>
+        <p class="victory-message">멋진 승부였습니다. 다음 판을 시작해볼까요?</p>
+        <div class="victory-actions">
+          <button class="victory-button secondary" id="victory-menu-button" type="button">메인 화면으로 나가기</button>
+          <button class="victory-button primary" id="victory-new-game-button" type="button">새 게임</button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
